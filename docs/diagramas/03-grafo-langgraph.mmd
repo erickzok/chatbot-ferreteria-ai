@@ -1,0 +1,20 @@
+flowchart TD
+  START((inicio)) --> PI["prepare_input<br/>audio → texto · imagen → descripción<br/>botón → intención"]
+  PI --> LM["load_memory<br/>Store de largo plazo"]
+  LM --> AG{{"agent<br/>gpt-5.4-mini + 12 herramientas"}}
+  AG -- tool_calls --> TL["tools (ToolNode)"]
+  TL -- resultados --> AG
+  TL -- preparar_pedido OK --> PC["present_confirmation<br/>resumen exacto + botones"]
+  AG -- respuesta final --> GR["guardrails<br/>reglas obligatorias"]
+  PC --> GR
+  GR --> FO["finalize_output<br/>TTS si es nota de voz"]
+  FO -- pedido por confirmar --> AC["await_confirmation<br/>⏸ interrupt()"]
+  AC -. siguiente mensaje del cliente .-> AC
+  AC -- confirmar --> RO["register_order<br/>transacción MySQL"]
+  AC -- cancelar / modificar / otra consulta --> AG
+  RO -- registrado --> GR
+  RO -- stock cambió --> AG
+  FO -- resto de casos --> CM["compact_memory<br/>resume y poda el historial"]
+  CM --> FIN((fin))
+  classDef pausa fill:#fff7ed,stroke:#f97316,stroke-width:2px
+  class AC pausa

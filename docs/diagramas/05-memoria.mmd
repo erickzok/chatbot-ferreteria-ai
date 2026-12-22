@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph Corto["Corto plazo · por conversación"]
+    CK["MySQLSaver (checkpointer)<br/>lg_checkpoints · lg_checkpoint_blobs<br/>lg_checkpoint_writes"]
+    SUM["compact_memory<br/>resumen + RemoveMessage"]
+  end
+  subgraph Largo["Largo plazo · por cliente"]
+    ST["MySQLStore (BaseStore)<br/>lg_store"]
+    IDX["Índice semántico<br/>Milvus memory_index"]
+    CUS["customers<br/>contacto y preferencias"]
+  end
+  subgraph Auditoria["Historial legible"]
+    MSG["messages"]
+  end
+  T1["Turno N"] -->|estado del grafo| CK
+  CK -->|"> 24 mensajes"| SUM
+  T1 -->|"extracción en segundo plano"| ST
+  ST <--> IDX
+  T2["Nueva conversación"] -->|"recuerdos + resumen anterior"| ST
+  T1 --> MSG
+  T1 --> CUS

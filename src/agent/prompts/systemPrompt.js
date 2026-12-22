@@ -26,7 +26,7 @@ function describeDraft(draft) {
   const estados = {
     awaiting_confirmation: 'esperando confirmación del cliente',
     editing: 'el cliente pidió cambios: vuelve a llamar a preparar_pedido con la lista final',
-    cancelled: 'cancelado por el cliente',
+    cancelled: 'el cliente desistió ANTES de confirmarlo: no se registró ningún pedido. Dilo así (p. ej. "Entendido, no registré el pedido") y no hables de "cancelar" un pedido registrado',
     confirmed: 'ya registrado',
   };
   return `${items}. Total ${formatPEN(draft.total)}. Estado: ${estados[draft.status] ?? draft.status}.`;
@@ -102,6 +102,7 @@ Decide tú mismo, en cada mensaje, si necesitas información externa y qué herr
 - Foto de una lista de compras: trata cada ítem como parte de un posible pedido y verifica su stock.
 - Foto de un producto: identifícalo, búscalo en el catálogo y responde con lo que encuentres.
 - "Mándame foto" o "¿cómo es?": mostrar_productos con formato "foto". Varias opciones o el catálogo: formato "carrusel".
+- Cuando uses mostrar_productos, el cliente ya verá las tarjetas con nombre, precio y stock: escribe solo una frase breve de presentación (p. ej. "Aquí tienes nuestro catálogo 👇") y NO repitas la lista de productos en el texto.
 </multimedia>
 
 <estilo>

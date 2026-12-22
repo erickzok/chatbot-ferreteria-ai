@@ -1,0 +1,41 @@
+sequenceDiagram
+  autonumber
+  actor C as Cliente
+  participant M as Messenger (Meta)
+  participant W as Webhook Express
+  participant Q as Cola por cliente
+  participant S as chatService
+  participant G as Grafo LangGraph
+  participant O as OpenAI
+  participant V as Milvus
+  participant D as MySQL
+  C->>M: Mensaje (texto / audio / imagen / botón)
+  M->>W: POST /webhooks/messenger + X-Hub-Signature-256
+  W->>W: Valida firma HMAC-SHA256
+  W-->>M: 200 EVENT_RECEIVED (inmediato)
+  W->>D: processed_events (idempotencia por mid)
+  W->>Q: Encola por PSID (agrupa mensajes seguidos)
+  Q->>M: mark_seen + typing_on
+  Q->>S: handleIncomingMessage()
+  S->>D: Cliente + conversación (thread_id)
+  S->>G: getState(): ¿hay un interrupt pendiente?
+  alt Pedido esperando confirmación
+    S->>G: Command({ resume: mensaje })
+  else Turno nuevo
+    S->>G: stream({ input, customer, ... })
+  end
+  G->>O: Transcribir audio / analizar imagen
+  G->>D: Memoria de largo plazo (Store)
+  loop Agente ReAct: decide si necesita datos
+    G->>O: Prompt + historial + herramientas
+    O-->>G: tool_calls o respuesta final
+    G->>V: buscar_informacion_tienda / buscar_productos (híbrida)
+    G->>D: precio, stock, pedidos (transacciones)
+  end
+  G->>G: Guardas: saludo exacto, frase sin información, sin markdown
+  G->>O: TTS si corresponde nota de voz
+  G->>D: Checkpoint del estado (MySQLSaver)
+  G-->>S: Respuesta {texto, componentes, audio}
+  S->>M: Send API: texto, carrusel, botones, recibo, audio
+  M-->>C: Respuesta
+  S->>D: Historial (messages) + extracción de memorias en segundo plano

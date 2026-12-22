@@ -1,0 +1,9 @@
+flowchart LR
+  A["Cliente pregunta algo<br/>que no está en la base"] --> B["registrar_consulta_pendiente<br/>+ frase exacta del examen"]
+  B --> C[("pending_questions")]
+  D["Administrador<br/>POST /admin/pending-questions/:id/answer"] --> E
+  subgraph Grafo["Grafo de seguimiento (LangGraph)"]
+    E["load_question"] --> F["save_answer"] --> G["learn_answer<br/>FAQ + Milvus"] --> H["draft_message<br/>LLM"] --> I["deliver<br/>ventana 24 h"] --> J["sync_memory<br/>updateState del thread"]
+  end
+  I --> K["👤 Cliente recibe la respuesta"]
+  G --> L["La próxima vez el bot<br/>ya sabe responder"]

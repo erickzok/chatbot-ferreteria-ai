@@ -1,0 +1,58 @@
+[
+  {
+    "id": "pedido-cancelacion",
+    "nombre": "Cancelación: el cliente desiste y no se registra nada",
+    "passed": true,
+    "failures": [],
+    "ms": 11867,
+    "transcript": [
+      {
+        "user": "quiero 1 cinta métrica. Soy Pedro Ruiz Soto, 987123456, Jr. Ica 120, Cercado de Lima",
+        "bot": "Este es el resumen de tu pedido:\n• 1 unidad de Cinta Métrica de 5 metros × S/ 17.00 = S/ 17.00\nTotal: S/ 17.00\n\nDatos de entrega:\n• Nombre: Pedro Ruiz Soto\n• Celular: 987123456\n• Dirección: Jr. Ica 120, Cercado de Lima\n\n¿Confirmas el pedido? Puedes responder \"sí\" o decirme qué deseas cambiar.",
+        "tools": [
+          "preparar_pedido",
+          "verificar_disponibilidad",
+          "buscar_productos"
+        ],
+        "components": [
+          "order_confirmation"
+        ],
+        "audio": false,
+        "ms": 5828,
+        "fails": []
+      },
+      {
+        "user": "no, mejor ya no, gracias",
+        "bot": "Entendido, no registré el pedido. Si luego quieres volver a hacerlo, aquí estoy para ayudarte.",
+        "tools": [],
+        "components": [],
+        "audio": false,
+        "ms": 4440,
+        "fails": []
+      }
+    ]
+  },
+  {
+    "id": "carrusel-catalogo",
+    "nombre": "Componentes nativos: catálogo en carrusel",
+    "passed": true,
+    "failures": [],
+    "ms": 7677,
+    "transcript": [
+      {
+        "user": "muéstrame todo lo que venden con fotos",
+        "bot": "Aquí tienes nuestro catálogo con fotos 👇",
+        "tools": [
+          "mostrar_productos",
+          "listar_catalogo"
+        ],
+        "components": [
+          "product_carousel"
+        ],
+        "audio": false,
+        "ms": 4719,
+        "fails": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+flowchart LR
+  subgraph Canales["Canales"]
+    U1["👤 Cliente en<br/>Facebook Messenger"]
+    U2["🌐 Demo web /demo"]
+    U3["🔌 Integraciones<br/>POST /api/v1/chat"]
+  end
+  META["Meta Graph API<br/>Webhooks + Send API"]
+  subgraph API["API Node.js · Express 5"]
+    WH["Webhook Messenger<br/>firma HMAC · 200 inmediato"]
+    Q["Cola por cliente<br/>agrupación + orden"]
+    CS["chatService<br/>orquestador del turno"]
+    REN["Renderers por canal<br/>plantillas nativas / JSON / HTML"]
+    ADM["API de administración<br/>pedidos · consultas pendientes"]
+  end
+  subgraph LG["LangGraph"]
+    G["Grafo principal<br/>agente + herramientas + interrupt"]
+    F["Grafo de seguimiento<br/>consultas pendientes"]
+    T["12 herramientas<br/>(el agente decide cuándo usarlas)"]
+  end
+  subgraph OAI["OpenAI"]
+    LLM["gpt-5.4-mini<br/>Responses API + visión"]
+    EMB["text-embedding-3-small"]
+    AUD["Transcripción + TTS"]
+  end
+  subgraph Datos["Datos"]
+    MY[("MySQL 8.4<br/>negocio + historial<br/>checkpointer + store")]
+    MV[("Milvus 3.0<br/>FAQ · catálogo · memorias<br/>búsqueda híbrida")]
+    FS[("Archivos multimedia")]
+  end
+  U1 <--> META <--> WH
+  U2 --> CS
+  U3 --> CS
+  WH --> Q --> CS
+  CS --> G
+  G --> T
+  G <--> LLM
+  T --> MY
+  T --> MV
+  T --> EMB
+  G --> AUD
+  G <-->|checkpoints| MY
+  CS --> REN --> META
+  ADM --> F --> MV
+  F --> REN
+  AUD --> FS
