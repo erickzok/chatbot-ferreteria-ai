@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f97316">
+  <title>Ferretería El Constructor · Asistente virtual</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="cabecera">
+      <div class="marca">
+        <span class="logo" aria-hidden="true">🔨</span>
+        <div>
+          <h1>Ferretería El Constructor</h1>
+          <p>Asistente virtual · demo web</p>
+        </div>
+      </div>
+      <div class="acciones">
+        <label class="interruptor">
+          <input type="checkbox" id="ver-herramientas" role="switch" checked>
+          <span>Ver herramientas</span>
+        </label>
+        <button type="button" id="nueva" class="boton">Nueva conversación</button>
+      </div>
+    </header>
+
+    <main class="principal">
+      <div id="mensajes" class="mensajes" role="log" aria-live="polite" aria-label="Mensajes de la conversación" tabindex="0"></div>
+    </main>
+
+    <footer class="pie">
+      <p id="aviso" class="aviso" role="alert" hidden></p>
+
+      <div id="previa" class="previa" hidden>
+        <img id="previa-img" alt="Vista previa de la imagen adjunta">
+        <span id="previa-nombre"></span>
+        <button type="button" id="quitar-imagen" class="boton">Quitar</button>
+      </div>
+
+      <div id="grabando" class="grabando" hidden>
+        <span class="punto" aria-hidden="true"></span>
+        <span>Grabando: <strong id="segundos" role="timer">0 s</strong> (máx. 60 s)</span>
+        <button type="button" id="detener" class="boton primario">Detener y enviar</button>
+      </div>
+
+      <form id="formulario" class="entrada">
+        <input type="file" id="archivo" accept="image/*" hidden>
+        <button type="button" id="adjuntar" class="icono" aria-label="Adjuntar imagen" title="Adjuntar imagen">📎</button>
+        <button type="button" id="microfono" class="icono" aria-label="Grabar nota de voz" title="Grabar nota de voz">🎤</button>
+        <label for="texto" class="solo-lector">Escribe tu mensaje</label>
+        <textarea id="texto" rows="1" maxlength="4000" placeholder="Escribe tu mensaje"></textarea>
+        <button type="submit" id="enviar" class="boton primario">Enviar</button>
+      </form>
+    </footer>
+  </div>
+</body>
+</html>

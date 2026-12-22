@@ -144,7 +144,7 @@ export function buildTools() {
       const products = (await productRepository.findByIds(producto_ids)).map(productCard);
       if (!products.length) return json({ ok: false, error: 'No se encontraron esos productos.' });
       const components = formato === 'foto' ? products.slice(0, 3).map((p) => ({ type: 'product_media', product: p })) : [{ type: 'product_carousel', products: products.slice(0, 10) }];
-      return withState(config, 'mostrar_productos', { ok: true, mostrado: products.map((p) => p.name), nota: 'El cliente verá las imágenes debajo de tu mensaje. Las fotos son referenciales.' }, { components });
+      return withState(config, 'mostrar_productos', { ok: true, mostrado: products.map((p) => p.name), nota: 'Las tarjetas/fotos aparecerán debajo de tu mensaje: preséntalas con naturalidad (p. ej. "Aquí tienes…") sin repetir la lista completa. Las fotos son referenciales.' }, { components });
     }),
     {
       name: 'mostrar_productos',
@@ -297,7 +297,7 @@ export function buildTools() {
     }),
     {
       name: 'recordar_dato_cliente',
-      description: 'Guarda un dato duradero y útil del cliente en su memoria de largo plazo (p. ej. "su obra está en Comas", "prefiere entregas por la tarde").',
+      description: 'Guarda un dato duradero y útil del cliente en su memoria de largo plazo (p. ej. "su obra está en Comas", "prefiere entregas por la tarde"). NO la uses para nombre, celular ni dirección: esos datos se registran automáticamente con el pedido.',
       schema: z.object({ dato: z.string().min(5).max(300).describe('El dato en una frase corta, en tercera persona') }),
     },
   );

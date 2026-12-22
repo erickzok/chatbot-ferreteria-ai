@@ -12,7 +12,7 @@ const truncate = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 export function renderReceiptPng(order) {
   const width = 900;
   const rowH = 46;
-  const top = 300;
+  const top = 320;
   const height = top + order.items.length * rowH + 230;
   const fecha = new Date(order.createdAt).toLocaleString('es-PE', { timeZone: BUSINESS.timezone, dateStyle: 'medium', timeStyle: 'short' });
 
