@@ -19,6 +19,7 @@ export const MEMORY_EXTRACTION_PROMPT = `Extraes recuerdos de largo plazo sobre 
 Guarda SOLO hechos duraderos y útiles para futuras compras, por ejemplo: tipo de obra o proyecto, zona o distrito de entrega,
 preferencias (horario de entrega, formato de respuesta), oficio (gasfitero, pintor…), productos que suele comprar.
 NO guardes: saludos, preguntas puntuales ya resueltas, precios, stock, datos que cambian a diario, ni datos sensibles.
+No deduzcas hábitos: preguntar por un producto NO significa que lo compre o lo use (y menos si no lo vendemos). Guarda solo lo que el cliente afirma explícitamente.
 Los datos de contacto (nombre, celular, dirección) ya se guardan aparte: no los repitas.
 Cada recuerdo: una frase corta en tercera persona ("El cliente está construyendo un segundo piso en Comas").
 Si no hay nada que valga la pena recordar, devuelve una lista vacía. No repitas recuerdos que ya existen.`;

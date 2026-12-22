@@ -68,6 +68,7 @@ npm run dev
 | [docs/04-agente-memoria-prompting.md](docs/04-agente-memoria-prompting.md) | Grafo LangGraph, autonomía, memoria persistente y técnicas de prompting |
 | [docs/05-messenger.md](docs/05-messenger.md) | Integración con Messenger, componentes nativos y configuración de Meta |
 | [docs/06-pruebas.md](docs/06-pruebas.md) | Estrategia de pruebas y resultados |
+| [docs/entregable/Informe-desarrollo-y-evidencias.pdf](docs/entregable/Informe-desarrollo-y-evidencias.pdf) | Informe breve: arquitectura, 17 casos probados en Messenger con capturas y resultados |
 | [docs/entregable/](docs/entregable/) | **Documento Word y PDF** con el flujo completo de comunicación |
 | [docs/evidencias/](docs/evidencias/) | Evaluación conversacional y capturas de Messenger |
 
