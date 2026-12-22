@@ -2,7 +2,7 @@ node_modules/
 .env
 .env.*
 !.env.example
-storage/
+/storage/
 coverage/
 *.log
 .DS_Store
