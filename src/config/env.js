@@ -55,7 +55,7 @@ const schema = z.object({
   HISTORY_SUMMARY_TRIGGER: z.coerce.number().int().positive().default(24),
   HISTORY_KEEP_LAST: z.coerce.number().int().positive().default(10),
   CONVERSATION_IDLE_HOURS: z.coerce.number().positive().default(24),
-  MESSAGE_DEBOUNCE_MS: z.coerce.number().int().nonnegative().default(1200),
+  MESSAGE_DEBOUNCE_MS: z.coerce.number().int().nonnegative().default(2000),
   FAQ_MIN_SCORE: z.coerce.number().min(0).max(1).default(0.3),
   PRODUCT_MIN_SCORE: z.coerce.number().min(0).max(1).default(0.3),
   MEMORY_MIN_SCORE: z.coerce.number().min(0).max(1).default(0.35),

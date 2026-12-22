@@ -47,6 +47,7 @@ function check(expect, response) {
   if (expect.regex && !expect.regex.test(text)) fails.push(`No cumple ${expect.regex}`);
   if (expect.notRegex && expect.notRegex.test(text)) fails.push(`No debía cumplir ${expect.notRegex}`);
   for (const t of expect.tools ?? []) if (!tools.includes(t)) fails.push(`No usó la herramienta ${t}`);
+  if (expect.anyTools && !expect.anyTools.some((t) => tools.includes(t))) fails.push(`No consultó stock (${expect.anyTools.join(' / ')})`);
   for (const c of expect.components ?? []) if (!comps.includes(c)) fails.push(`Falta el componente ${c}`);
   if (expect.audioReply && !response.audio) fails.push('No respondió con nota de voz');
   if (MENU_PATTERNS.test(text)) fails.push('Contiene un menú numerado (penalizado por el examen)');

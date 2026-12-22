@@ -73,6 +73,14 @@ npm run dev
 
 ## Pruebas
 
+**Resultados:**
+
+- **773/773** pruebas automáticas (incluye las 720 de la suite oficial de validación del checkpointer).
+- **22/22** escenarios de evaluación conversacional contra OpenAI real.
+- **Prueba en Messenger real** con capturas en [docs/05-messenger.md](docs/05-messenger.md#54-evidencias-messenger-real).
+
+![Demo web](docs/evidencias/demo-web-carrusel.png)
+
 ```bash
 npm test               # unitarias + integración (MySQL/Milvus reales) + validación oficial del checkpointer
 npm run eval           # evaluación conversacional contra OpenAI (22 escenarios, genera reporte)

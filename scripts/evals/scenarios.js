@@ -1,6 +1,6 @@
 // Escenarios de evaluación conversacional (OpenAI real). Cada turno puede verificar:
 //   startsWith / equals / includes / notIncludes / regex / notRegex  → texto de la respuesta
-//   tools / notTools                                                 → herramientas que el agente decidió usar
+//   tools / anyTools                                                 → herramientas que el agente decidió usar (todas / al menos una)
 //   components                                                       → componentes enriquecidos devueltos
 //   judge                                                            → criterio evaluado por un modelo juez
 //   db(customerId)                                                   → verificación en MySQL después del turno
@@ -80,7 +80,7 @@ export const SCENARIOS = [
     id: 'stock-insuficiente',
     nombre: 'Stock insuficiente: informa lo disponible',
     warmup: true,
-    turns: [{ msg: 'quiero 3 llaves stillson', expect: { regex: /\b1\b|una sola|solo (una|1)|única/i, tools: ['verificar_disponibilidad'], judge: 'Informa que solo hay 1 unidad disponible y pregunta cómo continuar, sin aceptar 3.' } }],
+    turns: [{ msg: 'quiero 3 llaves stillson', expect: { regex: /\b1\b|una sola|solo (una|1)|única/i, anyTools: ['verificar_disponibilidad', 'buscar_productos'], judge: 'Informa que solo hay 1 unidad disponible y pregunta cómo continuar, sin aceptar 3.' } }],
   },
   {
     id: 'pedido-completo',

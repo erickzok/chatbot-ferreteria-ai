@@ -31,7 +31,27 @@
    2. Configurar el webhook: URL de devolución `https://<dominio-público>/webhooks/messenger` y el **token de verificación** de `META_VERIFY_TOKEN`.
    3. Suscribir los campos `messages` y `messaging_postbacks` de la página.
 3. En *Configuración de la app → Básica*: copiar la **clave secreta de la app** → `META_APP_SECRET`.
-4. Ejecutar `npm run messenger:setup`: suscribe la app a la página, configura "Empezar", bienvenida y menú persistente, y lista otras apps suscritas a la página.
+4. Ejecutar `npm run messenger:setup`: suscribe la app a la página y configura "Empezar", bienvenida y menú persistente. Listar otras apps suscritas a la página requiere el permiso `pages_manage_metadata`.
 5. Exponer la API por HTTPS: en desarrollo, `ngrok http 3000` (dominio fijo gratuito `*.ngrok-free.dev`); en producción, el dominio del servidor. Definir `PUBLIC_BASE_URL`, que se usa para las imágenes del carrusel.
 
 **Modo de desarrollo:** solo las cuentas con rol en la app (administrador, desarrollador o probador) reciben respuestas del bot. Para atender al público hay que pasar la revisión de la app (permiso `pages_messaging`).
+
+## 5.4 Evidencias (Messenger real)
+
+Conversación real con la página "Prueba ORTS", automatizada con Playwright sobre Messenger web:
+
+| # | Qué se probó | Captura |
+|---|---|---|
+| 1 | Saludo exacto en el primer contacto y preguntas frecuentes | ![](evidencias/messenger-01-saludo-faq.png) |
+| 2 | Carrusel nativo con fotos, precio, stock y botones | ![](evidencias/messenger-02-carrusel.png) |
+| 3 | Pedido iniciado con el botón "Agregar al pedido": resumen exacto y botones de confirmación | ![](evidencias/messenger-03-pedido-resumen.png) |
+| 4 | Confirmación con el botón nativo: pedido registrado + recibo | ![](evidencias/messenger-04-recibo.png) |
+| 5 | Foto de una lista de compras manuscrita | ![](evidencias/messenger-05-imagen.png) |
+| 6 | Nota de voz del cliente → respuesta con nota de voz + texto (stock en vivo) | ![](evidencias/messenger-06-audio.png) |
+| 7 | Consulta sin información → frase exacta → respuesta del equipo enviada proactivamente | ![](evidencias/messenger-07-seguimiento.png) |
+
+Notas de la prueba:
+
+- **Otra app suscrita a la página.** La página tenía suscrita una app anterior cuyo webhook apuntaba al mismo dominio de ngrok (en `/v1/webhook/messenger`); por eso llegaban eventos con 404. Se desconectó esa app de la página para que solo responda este bot.
+- **Agrupación de mensajes.** Messenger web envía el texto y la foto como mensajes separados. Si la foto tarda en subirse, pueden procesarse como dos turnos. La ventana de agrupación quedó en 2 s (`MESSAGE_DEBOUNCE_MS`).
+- **Menú persistente.** Queda configurado vía API, pero Meta lo muestra solo en apps publicadas: en modo desarrollo no aparece en el chat. El botón "Empezar" solo se ve en conversaciones nuevas con la página.

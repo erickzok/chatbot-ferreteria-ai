@@ -3,10 +3,11 @@
 | Nivel | Qué cubre | Comando | Resultado |
 |---|---|---|---|
 | **Validación oficial del checkpointer** | El `MySQLSaver` contra la suite `@langchain/langgraph-checkpoint-validation` (getTuple, list, put, putWrites, deltas de canales). | `npx vitest run tests/checkpoint` | **720/720** |
-| **Unitarias** | Guardas (saludo, frase sin información, markdown), horario y feriados, celular peruano, partición de mensajes, texto para voz, cola por cliente, firma del webhook, parser de eventos, plantillas de Messenger. | `npm run test:unit` | ✅ |
-| **Integración** (MySQL y Milvus reales) | Registro transaccional, **concurrencia** (dos compras simultáneas de la única llave Stillson: una se aprueba y otra se rechaza), idempotencia, devolución de stock al cancelar, capa HTTP (autenticación, validación, formato de errores, webhook) y `MySQLStore` (filtros, namespaces, búsqueda semántica). | `npm run test:integration` | ✅ |
-| **Evaluación conversacional** (OpenAI real) | 22 escenarios de punta a punta con verificaciones automáticas, consultas a la BD y un modelo juez para criterios cualitativos. | `npm run eval` | Ver [evidencias/evaluacion-conversacional.md](evidencias/evaluacion-conversacional.md) |
-| **Messenger (Playwright)** | Conversación real con la página de Facebook: texto, botones, carrusel, imagen y audio. | — | Capturas en [evidencias/](evidencias/) |
+| **Unitarias** | Guardas (saludo, frase sin información, markdown), horario y feriados, celular peruano, partición de mensajes, texto para voz, cola por cliente, firma del webhook, parser de eventos, plantillas de Messenger. | `npm run test:unit` | ✅ (30) |
+| **Integración** (MySQL y Milvus reales) | Registro transaccional, **concurrencia** (dos compras simultáneas de la única llave Stillson: una se aprueba y otra se rechaza), idempotencia, devolución de stock al cancelar, capa HTTP (autenticación, validación, formato de errores, webhook) y `MySQLStore` (filtros, namespaces, búsqueda semántica). | `npm run test:integration` | ✅ (23) |
+| **Evaluación conversacional** (OpenAI real) | 22 escenarios de punta a punta con verificaciones automáticas, consultas a la BD y un modelo juez para criterios cualitativos. | `npm run eval` | **22/22** · [reporte](evidencias/evaluacion-conversacional.md) |
+| **Messenger (Playwright)** | Conversación real con la página de Facebook: saludo, FAQ, carrusel, botón «Agregar al pedido», resumen con botones, confirmación y recibo, imagen, nota de voz y mensaje proactivo de seguimiento. | — | ✅ 7 capturas en [05-messenger.md](05-messenger.md#54-evidencias-messenger-real) |
+| **Persistencia tras reinicio** | Pedido pausado con `interrupt()`, reinicio del servidor y confirmación posterior. | — | ✅ [evidencia](evidencias/persistencia-tras-reinicio.md) |
 
 `npm test` ejecuta las tres primeras: **773 pruebas**. Las de integración usan una base aislada (`ferreteria_test`) creada por el contenedor de MySQL.
 

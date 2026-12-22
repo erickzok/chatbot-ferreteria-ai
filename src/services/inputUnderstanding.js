@@ -20,6 +20,12 @@ export async function downloadMedia(url) {
   return { buffer, mimeType: (res.headers.get('content-type') || '').split(';')[0] };
 }
 
+const URL_MIME = { mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', webm: 'audio/webm', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+function mimeFromUrl(url) {
+  const ext = url ? new URL(url).pathname.split('.').pop()?.toLowerCase() : null;
+  return ext ? URL_MIME[ext] : undefined;
+}
+
 async function resolveAttachment(att) {
   if (att.buffer) return { buffer: att.buffer, mimeType: att.mimeType };
   if (att.base64) return { buffer: Buffer.from(att.base64, 'base64'), mimeType: att.mimeType };
@@ -83,18 +89,19 @@ export async function understandInput(input = {}) {
 
   for (const att of input.attachments ?? []) {
     try {
-      const mime = att.mimeType || '';
-      const isAudio = att.type === 'audio' || (att.type === 'file' && mime.startsWith('audio/'));
-      const isImage = att.type === 'image' || mime.startsWith('image/');
       if (att.type === 'sticker' || att.stickerId) {
         parts.push('👍');
         continue;
       }
+      // Un archivo genérico (p. ej. un .mp3 adjuntado en Messenger) se descarga y se clasifica por su tipo real.
+      const { buffer, mimeType: resolvedMime } = await resolveAttachment(att);
+      const mimeType = resolvedMime && resolvedMime !== 'application/octet-stream' ? resolvedMime : mimeFromUrl(att.url) || resolvedMime || '';
+      const isAudio = att.type === 'audio' || mimeType.startsWith('audio/') || mimeType === 'video/mp4' && att.type !== 'image';
+      const isImage = att.type === 'image' || mimeType.startsWith('image/');
       if (!isAudio && !isImage) {
         parts.push('[El cliente envió un archivo que no es imagen ni audio]');
         continue;
       }
-      const { buffer, mimeType } = await resolveAttachment(att);
       const stored = await saveMedia(buffer, {
         ext: EXT[mimeType] || (isAudio ? 'mp4' : 'jpg'),
         visibility: 'private',

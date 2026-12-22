@@ -17,7 +17,11 @@ const sub = await fetch(`${base}/${env.META_PAGE_ID}/subscribed_apps?subscribed_
 console.log('Suscripción de la app a la página:', JSON.stringify(sub));
 
 const apps = await fetch(`${base}/${env.META_PAGE_ID}/subscribed_apps`, { headers }).then((r) => r.json());
-console.log('Apps suscritas a la página:', JSON.stringify(apps.data?.map((a) => ({ id: a.id, nombre: a.name, campos: a.subscribed_fields })) ?? apps));
+if (apps.error?.code === 200) {
+  console.log('Apps suscritas a la página: no se pueden listar con este token (requiere pages_manage_metadata). Revísalas en el panel de cada app o en la configuración de la página.');
+} else {
+  console.log('Apps suscritas a la página:', JSON.stringify(apps.data?.map((a) => ({ id: a.id, nombre: a.name, campos: a.subscribed_fields })) ?? apps));
+}
 
 const profile = await graphApi.setMessengerProfile({
   get_started: { payload: 'GET_STARTED' },
