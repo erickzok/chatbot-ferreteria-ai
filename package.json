@@ -1,0 +1,49 @@
+{
+  "name": "chatbot-ferreteria-ai",
+  "version": "1.0.0",
+  "description": "Chatbot inteligente de atención al cliente para una ferretería en Messenger: Node.js + Express + LangGraph + OpenAI + MySQL + Milvus",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "bootstrap": "node scripts/bootstrap.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "ingest": "node scripts/ingest.js",
+    "images:generate": "node scripts/generate-product-images.js",
+    "messenger:setup": "node scripts/setup-messenger-profile.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "eval": "node scripts/evals/run-evals.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^1.5.6",
+    "@langchain/langgraph": "^1.8.1",
+    "@langchain/langgraph-checkpoint": "^1.2.3",
+    "@langchain/openai": "^1.9.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@zilliz/milvus2-sdk-node": "^3.0.12",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.27.0",
+    "openai": "^7.80.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@langchain/langgraph-checkpoint-validation": "^1.2.1",
+    "pino-pretty": "^13.2.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
